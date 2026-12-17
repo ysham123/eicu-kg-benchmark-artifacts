@@ -1,15 +1,36 @@
-# eICU-KG
+<p align="center">
+  <img src=".github/assets/banner.svg" alt="eICU-KG — NeurIPS 2026 AIDaR Workshop Clinical Knowledge Graph Benchmark" width="100%" />
+</p>
 
-eICU-KG is a leakage-audited benchmark for held-out medication-concept edge
-ranking on a clinical knowledge graph derived from the eICU Collaborative
-Research Database. The benchmark contribution is the evaluation contract:
-one fixed candidate space, patient-disjoint splits, a training-defined
-long-tail slice, and explicit separation of aggregate and tail performance.
+<p align="center">
+  <a href="https://github.com/ysham123/eicu-kg-benchmark-artifacts/actions/workflows/ci.yml"><img src="https://github.com/ysham123/eicu-kg-benchmark-artifacts/actions/workflows/ci.yml/badge.svg" alt="Release Checks" /></a>
+  <img src="https://img.shields.io/badge/NeurIPS_2026-AIDaR_Workshop-0F172A?style=flat-square&color=0D9488" alt="NeurIPS 2026 AIDaR Workshop" />
+  <img src="https://img.shields.io/badge/Python-3.11%2B-0F172A?style=flat-square&logo=python&logoColor=38BDF8" alt="Python 3.11+" />
+  <a href="https://yosefshammout.com/research/eicu-kg"><img src="https://img.shields.io/badge/Study_Writeup-yosefshammout.com-0F172A?style=flat-square&logo=safari&logoColor=2DD4BF" alt="Study Writeup" /></a>
+</p>
 
-This repository contains public code, configuration, synthetic tests, and
-aggregate results. It contains no eICU rows or patient-derived artifacts.
-Access to eICU-CRD v2.0 is controlled by PhysioNet; credentialed users must
-regenerate restricted intermediate artifacts locally. See [DATA.md](DATA.md).
+<p align="center">
+  <a href="#benchmark-contract">Benchmark contract</a> ·
+  <a href="#reference-results">Reference results</a> ·
+  <a href="#limited-case-study-csr-hard">CSR-HARD</a> ·
+  <a href="#install-and-test">Install &amp; test</a> ·
+  <a href="DATA.md">Data access</a> ·
+  <a href="docs/REPRODUCIBILITY.md">Reproducibility</a>
+</p>
+
+---
+
+eICU-KG is a leakage-audited benchmark for held-out medication-concept edge ranking on a clinical knowledge graph derived from the eICU Collaborative Research Database, presented at the **AIDaR Workshop at NeurIPS 2026**. The benchmark contribution is the evaluation contract: one fixed candidate space, patient-disjoint splits, a training-defined long-tail slice, and explicit separation of aggregate and tail performance.
+
+```mermaid
+flowchart LR
+    DB["eICU-CRD v2.0<br/>(PhysioNet)"] --> S["Patient-Disjoint Splits<br/>356 / 54 / 47 patients"]
+    S --> C["Fixed Candidate Space<br/>147 medication concepts"]
+    C --> A["Full Test Evaluation<br/>4,939 edges · MRR & H@10"]
+    C --> H["HARD Long-Tail Slice<br/>1,886 queries · ≤383 train freq"]
+```
+
+This repository contains public code, configuration, synthetic tests, and aggregate results. It contains no eICU rows or patient-derived artifacts. Access to eICU-CRD v2.0 is controlled by PhysioNet; credentialed users must regenerate restricted intermediate artifacts locally. See [DATA.md](DATA.md).
 
 ## Benchmark contract
 
